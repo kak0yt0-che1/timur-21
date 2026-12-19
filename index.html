@@ -2,154 +2,115 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тимур v21.0 — с днём рождения!</title>
-<meta name="claude:search" content="Страница-поздравление с днём рождения в стиле IT: терминал с печатающимся текстом, большая цифра 21, список изменений версии 20 → 21 и кнопка деплоя, запускающая конфетти. Тёмная тема, похоже на GitHub-релиз или консоль разработчика.">
-<meta name="theme-color" content="#0b1020">
-<meta name="description" content="Релиз 21.0 вышел. С днём рождения, Тимур!">
+<meta name="theme-color" content="#070a19">
 <style>
-  :root{--bg:#0b1020;--card:#121a33;--line:#243056;--txt:#e7ecff;--dim:#8b97c4;--green:#4ade80;--blue:#60a5fa;--pink:#f472b6;--yellow:#fbbf24}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:radial-gradient(1200px 600px at 50% -10%,#1c2a5a 0%,var(--bg) 60%) fixed;color:var(--txt);
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.55;min-height:100vh}
-  canvas#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
-  main{max-width:720px;margin:0 auto;padding:28px 16px 64px}
-  .term{background:#0a0f1f;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 10px 40px #0008}
-  .bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#101830;border-bottom:1px solid var(--line);color:var(--dim);font-size:12px}
-  .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
-  .bar i:nth-child(1){background:#ff5f56}.bar i:nth-child(2){background:#ffbd2e}.bar i:nth-child(3){background:#27c93f}
-  .bar span{margin-left:8px}
-  pre#log{padding:16px;min-height:150px;font-size:14px;white-space:pre-wrap;word-break:break-word}
-  .p{color:var(--green)}.o{color:var(--dim)}.ok{color:var(--blue)}
-  .cur{display:inline-block;width:8px;height:15px;background:var(--green);vertical-align:-2px;animation:b 1s steps(1) infinite}
-  @keyframes b{50%{opacity:0}}
-  .hero{text-align:center;padding:44px 0 20px}
-  .ver{color:var(--dim);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
-  .big{font-size:clamp(88px,26vw,170px);font-weight:800;line-height:1;margin:6px 0;
-    background:linear-gradient(120deg,var(--blue),var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .bin{color:var(--green);font-size:18px;letter-spacing:.35em}
-  pre.cake{text-align:center;color:var(--yellow);font-size:clamp(13px,4.2vw,18px);line-height:1.2;margin:8px auto 0;display:block;white-space:pre}
-  pre.cake .f{color:#fb923c}
-  pre.cake .s{color:var(--dim)}
-  h1{font-size:clamp(22px,6vw,32px);margin-top:14px}
-  h1 em{font-style:normal;color:var(--pink)}
-  h2{font-size:13px;color:var(--dim);letter-spacing:.18em;text-transform:uppercase;margin:34px 0 12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
-  .row{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
-  .row:last-child{border:0}
-  .tag{flex:none;width:58px;font-weight:700}
-  .add{color:var(--green)}.rem{color:#f87171}.fix{color:var(--yellow)}
-  .btn{display:block;width:100%;margin-top:30px;padding:16px;border:0;border-radius:12px;font:700 16px inherit;font-family:inherit;
-    color:#06101f;background:linear-gradient(120deg,var(--green),var(--blue));cursor:pointer;transition:transform .15s}
-  .btn:active{transform:scale(.97)}
-  #res{text-align:center;margin-top:18px;min-height:56px;color:var(--green)}
-  footer{text-align:center;color:var(--dim);font-size:13px;margin-top:40px}
-  @media (prefers-reduced-motion:reduce){.cur{animation:none}}
+  html,body{height:100%;overflow:hidden;background:#070a19;color:#e7ecff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;touch-action:manipulation}
+  canvas{position:fixed;inset:0}
+  #fx{z-index:2}
+  #glow{position:fixed;left:50%;top:40%;width:90vmin;height:60vmin;transform:translate(-50%,-50%);z-index:1;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(96,165,250,.28),rgba(244,114,182,.12) 55%,transparent 75%);animation:pulse 3.2s ease-in-out infinite}
+  @keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.7}}
+  #ui{position:fixed;left:0;right:0;bottom:calc(5vh + env(safe-area-inset-bottom));z-index:3;text-align:center;pointer-events:none;
+    opacity:0;transform:translateY(16px);animation:in 1.6s 2.4s cubic-bezier(.2,.8,.2,1) forwards;padding:0 16px}
+  @keyframes in{to{opacity:1;transform:none}}
+  .ver{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8b97c4}
+  h1{font-size:clamp(24px,7.4vw,56px);line-height:1.1;margin:10px 0 8px;letter-spacing:.04em}
+  h1 em{font-style:normal;background:linear-gradient(110deg,#4ade80,#60a5fa,#f472b6,#fbbf24,#4ade80);background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
+  @keyframes flow{to{background-position:300% 0}}
+  .hint{font-size:13px;color:#4ade80;animation:blink 1.6s steps(1) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .by{margin-top:10px;font-size:12px;color:#8b97c4}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<main>
-  <div class="term">
-    <div class="bar"><i></i><i></i><i></i><span>timur@birthday: ~/release</span></div>
-    <pre id="log"></pre>
-  </div>
-
-  <section class="hero">
-    <div class="ver">release v21.0.0</div>
-    <div class="big">21</div>
-    <div class="bin">10101</div>
-    <h1>С днём рождения, <em>Тимур</em>! 🎉</h1>
-    <pre class="cake" id="cake" aria-label="ASCII-торт с пламенем свечей"></pre>
-  </section>
-
-  <h2>Changelog v20 → v21</h2>
-  <div class="card">
-    <div class="row"><span class="tag add">+ add</span><span>больше крутых фич: деньги, движ, кооп-игры и chill</span></div>
-    <div class="row"><span class="tag add">+ add</span><span>здоровье, удача и high performance во всём</span></div>
-    <div class="row"><span class="tag rem">- del</span><span>legacy-код, лишние переживания и баги</span></div>
-    <div class="row"><span class="tag fix">~ fix</span><span>дедлайны теперь обходят стороной</span></div>
-    <div class="row"><span class="tag add">+ add</span><span>всё сдаётся и деплоится с первого раза</span></div>
-  </div>
-
-  <h2>Пожелание</h2>
-  <div class="card" style="padding:16px;font-size:15px">
-    Бро, рад, что ты есть. Пусть новая версия жизни работает стабильно, рядом всегда будут свои люди,
-    а все цели собираются без ошибок. Stay strong, keep growing и не забывай делать бэкап ярких моментов! 👨‍💻🔥
-  </div>
-
-  <button class="btn" id="go">🚀 git push --deploy happy-birthday</button>
-  <div id="res"></div>
-
-  <footer>made with ❤️ by Олжас · v21.0.0</footer>
-</main>
-
+<canvas id="rain"></canvas>
+<div id="glow"></div>
+<canvas id="fx"></canvas>
+<div id="ui">
+  <div class="ver">release v21.0.0 · 10101</div>
+  <h1>С ДНЁМ РОЖДЕНИЯ,<br><em>ТИМУР</em></h1>
+  <div class="hint">&gt; тапни по экрану — салют_</div>
+  <div class="by">made with ❤️ by Олжас</div>
+</div>
 <script>
 (function(){
-  var log=document.getElementById('log');
-  var lines=[
-    ['p','$ git checkout -b age-21'],
-    ['o','Switched to a new branch \'age-21\''],
-    ['p','$ npm run build:birthday'],
-    ['o','compiling wishes... 100%'],
-    ['p','$ ./deploy.sh --env=life'],
-    ['ok','✔ Release 21.0 deployed successfully']
-  ];
+  var rain=document.getElementById('rain'),fx=document.getElementById('fx');
+  var rc=rain.getContext('2d'),fc=fx.getContext('2d');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var li=0,ci=0,cur=null;
-  function line(){
-    if(li>=lines.length){return}
-    var t=lines[li],el=document.createElement('span');el.className=t[0];log.appendChild(el);
-    if(cur){cur.remove()}cur=document.createElement('span');cur.className='cur';
-    var txt=t[1]+'\n';ci=0;
-    (function step(){
-      if(reduce){el.textContent=txt;ci=txt.length}else{ci+=t[0]==='p'?1:4;el.textContent=txt.slice(0,ci)}
-      log.appendChild(cur);
-      if(ci<txt.length){setTimeout(step,t[0]==='p'?38:12)}
-      else{li++;setTimeout(line,t[0]==='p'?260:140)}
-    })();
-  }
-  line();
+  var W,H,dpr,cols=[],P=[],B=[],g=8,ptr={x:-999,y:-999},t0=performance.now(),nextFw=3600,salvo=false;
 
-  var cv=document.getElementById('c'),ctx=cv.getContext('2d'),P=[],run=false;
-  function size(){cv.width=innerWidth;cv.height=innerHeight}
-  size();addEventListener('resize',size);
-  var cols=['#4ade80','#60a5fa','#f472b6','#fbbf24','#a78bfa'];
-  function burst(n){
-    for(var i=0;i<n;i++){
-      P.push({x:Math.random()*cv.width,y:-10-Math.random()*80,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,
-        s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],l:240+Math.random()*120});
+  function build(){
+    dpr=Math.min(window.devicePixelRatio||1,2);W=Math.floor(innerWidth);H=Math.floor(innerHeight);
+    [rain,fx].forEach(function(c){c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
+    rc.fillStyle='#070a19';rc.fillRect(0,0,W,H);
+    cols=[];for(var i=0;i<Math.ceil(W/16);i++)cols.push({y:Math.random()*H/16,s:.2+Math.random()*.55});
+    var fs=Math.min(W*.62,H*.46);
+    var o=document.createElement('canvas');o.width=W;o.height=H;var oc=o.getContext('2d');
+    oc.fillStyle='#fff';oc.font='900 '+fs+'px Arial,Helvetica,sans-serif';oc.textAlign='center';oc.textBaseline='middle';
+    oc.fillText('21',W/2,H*.38);
+    var d=oc.getImageData(0,0,W,H).data,step=Math.max(5,fs/24),pts;
+    do{pts=[];for(var y=0;y<H;y+=step)for(var x=0;x<W;x+=step){if(d[((y|0)*W+(x|0))*4+3]>128)pts.push([x,y])}step*=1.12}while(pts.length>1000);
+    g=step/1.12;
+    P=pts.map(function(p){return{tx:p[0],ty:p[1],x:reduce?p[0]:Math.random()*W,y:reduce?p[1]:-Math.random()*H*.7,vx:0,vy:0,ch:Math.random()<.5?'0':'1',h:150+Math.random()*70}});
+  }
+
+  function burst(x,y){
+    var hue=Math.random()*360,chars='01*+0101';
+    for(var i=0;i<85;i++){var a=Math.random()*6.2832,s=1.5+Math.random()*5.5;
+      B.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,dl:.007+Math.random()*.01,ch:chars[Math.random()*chars.length|0],h:hue+Math.random()*50})}
+  }
+  function kick(x,y){
+    for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-x,dy=p.y-y,dd=Math.sqrt(dx*dx+dy*dy)||1;
+      if(dd<240){var f=9*(1-dd/240);p.vx+=dx/dd*f;p.vy+=dy/dd*f}}
+  }
+
+  function frame(now){
+    var t=now-t0;
+    rc.fillStyle='rgba(7,10,25,.14)';rc.fillRect(0,0,W,H);
+    rc.font='15px ui-monospace,Menlo,Consolas,monospace';
+    for(var i=0;i<cols.length;i++){var c=cols[i],y=c.y*16;
+      rc.fillStyle=Math.random()<.04?'#d9ffe9':'rgba(52,211,153,.5)';
+      rc.fillText(Math.random()<.5?'0':'1',i*16,y);
+      c.y+=c.s;if(y>H&&Math.random()>.975)c.y=0}
+
+    fc.clearRect(0,0,W,H);
+    fc.textAlign='center';fc.textBaseline='middle';
+    fc.font='bold '+Math.round(g*1.3)+'px ui-monospace,Menlo,Consolas,monospace';
+    var k=Math.min(1,Math.max(0,(t-600)/1600))*.05;
+    fc.globalAlpha=1;
+    for(var j=0;j<P.length;j++){var p=P[j];
+      var ax=(p.tx-p.x)*k+Math.sin(now/600+p.tx*.05)*.02,ay=(p.ty-p.y)*k+Math.cos(now/700+p.ty*.05)*.02+(k<.02?.12:0);
+      var dx=p.x-ptr.x,dy=p.y-ptr.y,dd=dx*dx+dy*dy;
+      if(dd<14000){var d=Math.sqrt(dd)||1,f=(1-dd/14000)*3.2;ax+=dx/d*f;ay+=dy/d*f}
+      p.vx=(p.vx+ax)*.9;p.vy=(p.vy+ay)*.9;p.x+=p.vx;p.y+=p.vy;
+      fc.fillStyle='hsl('+(p.h+Math.sin(now/900+p.tx*.012)*45)+',90%,66%)';
+      fc.fillText(p.ch,p.x,p.y);
+      if(Math.random()<.004)p.ch=p.ch==='0'?'1':'0'}
+
+    if(!reduce){
+      if(!salvo&&t>2600){salvo=true;burst(W*.2,H*.22);burst(W*.8,H*.2);burst(W*.5,H*.1)}
+      if(t>nextFw){burst(W*(.12+Math.random()*.76),H*(.1+Math.random()*.32));nextFw=t+800+Math.random()*1000}
     }
-    if(!run){run=true;requestAnimationFrame(tick)}
+    fc.font='bold 17px ui-monospace,Menlo,Consolas,monospace';
+    for(var n=B.length-1;n>=0;n--){var b=B[n];
+      b.vx*=.985;b.vy=b.vy*.985+.05;b.x+=b.vx;b.y+=b.vy;b.l-=b.dl;
+      if(b.l<=0){B.splice(n,1);continue}
+      fc.globalAlpha=b.l;fc.fillStyle='hsl('+b.h+',100%,66%)';fc.fillText(b.ch,b.x,b.y)}
+    fc.globalAlpha=1;
+    requestAnimationFrame(frame);
   }
-  function tick(){
-    ctx.clearRect(0,0,cv.width,cv.height);
-    P=P.filter(function(p){return p.l>0&&p.y<cv.height+20});
-    P.forEach(function(p){
-      p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.r+=p.vr;p.l--;
-      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);ctx.restore();
-    });
-    if(P.length){requestAnimationFrame(tick)}else{run=false}
-  }
-  if(!reduce){setTimeout(function(){burst(140)},2600)}
-  var cake=document.getElementById('cake'),lit=true,fr=['(',')','\'','`'];
-  function drawCake(){
-    var f=function(){return lit?'<span class="f">'+fr[Math.random()*fr.length|0]+'</span>':'<span class="s">'+(Math.random()<.5?'~':' ')+'</span>'};
-    cake.innerHTML='     '+f()+' '+f()+' '+f()+'\n     _|_|_\n  .\'~~~~~~~\'.\n  | 21 !!!! |\n  | TIMUR   |\n  \'---------\'\n HAPPY BIRTHDAY!';
-  }
-  drawCake();
-  if(!reduce){setInterval(drawCake,180)}else{drawCake()}
-  var res=document.getElementById('res'),msgs=[
-    '✔ Deployed to production. Уровень счастья +100%',
-    '✔ Build passed. 0 errors, 21 wishes',
-    '✔ Merged into main. Хорошего дня, бро! 🥳'];
-  var k=0;
-  document.getElementById('go').addEventListener('click',function(){
-    res.textContent=msgs[k++%msgs.length];
-    lit=!lit;drawCake();
-    if(!reduce){burst(160)}
-  });
+
+  addEventListener('pointermove',function(e){ptr.x=e.clientX;ptr.y=e.clientY});
+  addEventListener('pointerdown',function(e){ptr.x=e.clientX;ptr.y=e.clientY;burst(e.clientX,e.clientY);kick(e.clientX,e.clientY)});
+  addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'){setTimeout(function(){ptr.x=ptr.y=-999},350)}});
+  addEventListener('pointerleave',function(){ptr.x=ptr.y=-999});
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();t0=performance.now();salvo=false},200)});
+  build();requestAnimationFrame(frame);
 })();
 </script>
 </body>
