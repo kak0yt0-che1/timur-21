@@ -122,7 +122,7 @@
   addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'){setTimeout(function(){ptr.x=ptr.y=-999},350)}});
   addEventListener('pointerleave',function(){ptr.x=ptr.y=-999});
   var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();t0=performance.now();salvo=false},200)});
-  var WISH='Тимурчик, с днём рождения! 🎂\n\n21 это уже серьёзно, ты теперь официально старый 😂 Женись быстрее, пока не поздно 😭\n\nА если без шуток: желаю здоровья, крутой учёбы и чтобы январский экзамен сдался с первого раза 🚀\n\n— Олжас';
+  var WISH='Тимурчик, с днём рождения! 🎂\n\n21 это уже серьёзно, ты теперь официально старый 😂 Женись быстрее, пока не поздно 😭\n\nА если без шуток: спасибо, что ты есть, бро. Желаю здоровья, крутой учёбы и чтобы всё, что задумал, получалось с первого раза 🚀\n\n— Олжас';
   var card=document.getElementById('card'),txt=document.getElementById('txt'),ty;
   function show(){card.classList.add('on');clearInterval(ty);var i=0,arr=Array.from(WISH);txt.textContent='';
     if(reduce){txt.textContent=WISH;return}
