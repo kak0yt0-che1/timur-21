@@ -23,6 +23,16 @@
   @keyframes flow{to{background-position:300% 0}}
   .hint{font-size:13px;color:#4ade80;animation:blink 1.6s steps(1) infinite}
   @keyframes blink{50%{opacity:.25}}
+  #open{pointer-events:auto;margin-top:12px;padding:12px 22px;border:0;border-radius:999px;font:700 15px inherit;font-family:inherit;color:#06101f;
+    background:linear-gradient(120deg,#4ade80,#60a5fa);cursor:pointer;box-shadow:0 0 24px rgba(96,165,250,.45)}
+  #card{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,20,.72);backdrop-filter:blur(6px)}
+  #card.on{display:flex}
+  #box{max-width:560px;width:100%;max-height:86vh;overflow:auto;background:#0d142b;border:1px solid #2a3868;border-radius:16px;padding:22px 20px;
+    box-shadow:0 20px 60px #000a;font-size:clamp(15px,4.2vw,18px);line-height:1.6}
+  #box .top{color:#4ade80;font-size:12px;margin-bottom:12px}
+  #txt{white-space:pre-wrap}
+  #txt b{color:#f472b6}
+  #close{margin-top:16px;width:100%;padding:12px;border:1px solid #2a3868;border-radius:12px;background:transparent;color:#8b97c4;font:inherit;cursor:pointer}
   .by{margin-top:10px;font-size:12px;color:#8b97c4}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
@@ -35,8 +45,10 @@
   <div class="ver">release v21.0.0 · 10101</div>
   <h1>С ДНЁМ РОЖДЕНИЯ,<br><em>ТИМУР</em></h1>
   <div class="hint">&gt; тапни по экрану — салют_</div>
+  <button id="open" type="button">💌 открыть пожелание</button>
   <div class="by">made with ❤️ by Олжас</div>
 </div>
+<div id="card"><div id="box"><div class="top">$ cat wish_v21.txt</div><div id="txt"></div><button id="close" type="button">закрыть</button></div></div>
 <script>
 (function(){
   var rain=document.getElementById('rain'),fx=document.getElementById('fx');
@@ -110,6 +122,17 @@
   addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'){setTimeout(function(){ptr.x=ptr.y=-999},350)}});
   addEventListener('pointerleave',function(){ptr.x=ptr.y=-999});
   var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();t0=performance.now();salvo=false},200)});
+  var WISH='Тимурчик, с днём рождения! 🎉\n\nТебе 21, а это 10101 в бинарке, красивая версия. Релиз 21.0 вышел почти без багов.\n\nЖелаю, чтобы в новой версии было меньше legacy-кода и больше крутых фич: деньги, движ, кооп-игры и chill. Пусть дедлайны обходят стороной, а всё сдаётся и деплоится с первого раза.\n\nСпасибо, что ты есть, бро. Stay strong, keep growing и не забывай делать бэкап ярких моментов! 👨‍💻🔥\n\n— Олжас';
+  var card=document.getElementById('card'),txt=document.getElementById('txt'),ty;
+  function show(){card.classList.add('on');clearInterval(ty);var i=0,arr=Array.from(WISH);txt.textContent='';
+    if(reduce){txt.textContent=WISH;return}
+    ty=setInterval(function(){i+=2;txt.textContent=arr.slice(0,i).join('');if(i>=arr.length)clearInterval(ty)},28)}
+  function hide(){card.classList.remove('on');clearInterval(ty)}
+  var ob=document.getElementById('open');
+  ob.addEventListener('pointerdown',function(e){e.stopPropagation()});
+  ob.addEventListener('click',function(){show();burst(W/2,H*.3);burst(W*.25,H*.2);burst(W*.75,H*.2)});
+  card.addEventListener('pointerdown',function(e){e.stopPropagation()});
+  card.addEventListener('click',function(e){if(e.target===card||e.target.id==='close')hide()});
   build();requestAnimationFrame(frame);
 })();
 </script>
