@@ -122,7 +122,7 @@
   addEventListener('pointerup',function(e){if(e.pointerType!=='mouse'){setTimeout(function(){ptr.x=ptr.y=-999},350)}});
   addEventListener('pointerleave',function(){ptr.x=ptr.y=-999});
   var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();t0=performance.now();salvo=false},200)});
-  var WISH='Тимурчик, с днём рождения! 🎉\n\nТебе 21, а это 10101 в бинарке, красивая версия. Релиз 21.0 вышел почти без багов.\n\nЖелаю, чтобы в новой версии было меньше legacy-кода и больше крутых фич: деньги, движ, кооп-игры и chill. Пусть дедлайны обходят стороной, а всё сдаётся и деплоится с первого раза.\n\nСпасибо, что ты есть, бро. Stay strong, keep growing и не забывай делать бэкап ярких моментов! 👨‍💻🔥\n\n— Олжас';
+  var WISH='Тимурчик, с днём рождения! 🎂\n\n21 это уже серьёзно, ты теперь официально старый 😂 Женись быстрее, пока не поздно 😭\n\nА если без шуток: желаю здоровья, крутой учёбы, чтобы январский экзамен сдался с первого раза и чтобы всегда было с кем поиграть в кооп 🎮\n\nВстретимся, отметим!\n\n— Олжас';
   var card=document.getElementById('card'),txt=document.getElementById('txt'),ty;
   function show(){card.classList.add('on');clearInterval(ty);var i=0,arr=Array.from(WISH);txt.textContent='';
     if(reduce){txt.textContent=WISH;return}
