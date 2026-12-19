@@ -29,6 +29,9 @@
   .big{font-size:clamp(88px,26vw,170px);font-weight:800;line-height:1;margin:6px 0;
     background:linear-gradient(120deg,var(--blue),var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
   .bin{color:var(--green);font-size:18px;letter-spacing:.35em}
+  pre.cake{text-align:center;color:var(--yellow);font-size:clamp(13px,4.2vw,18px);line-height:1.2;margin:8px auto 0;display:block;white-space:pre}
+  pre.cake .f{color:#fb923c}
+  pre.cake .s{color:var(--dim)}
   h1{font-size:clamp(22px,6vw,32px);margin-top:14px}
   h1 em{font-style:normal;color:var(--pink)}
   h2{font-size:13px;color:var(--dim);letter-spacing:.18em;text-transform:uppercase;margin:34px 0 12px}
@@ -58,6 +61,7 @@
     <div class="big">21</div>
     <div class="bin">10101</div>
     <h1>С днём рождения, <em>Тимур</em>! 🎉</h1>
+    <pre class="cake" id="cake" aria-label="ASCII-торт с пламенем свечей"></pre>
   </section>
 
   <h2>Changelog v20 → v21</h2>
@@ -129,6 +133,13 @@
     if(P.length){requestAnimationFrame(tick)}else{run=false}
   }
   if(!reduce){setTimeout(function(){burst(140)},2600)}
+  var cake=document.getElementById('cake'),lit=true,fr=['(',')','\'','`'];
+  function drawCake(){
+    var f=function(){return lit?'<span class="f">'+fr[Math.random()*fr.length|0]+'</span>':'<span class="s">'+(Math.random()<.5?'~':' ')+'</span>'};
+    cake.innerHTML='     '+f()+' '+f()+' '+f()+'\n     _|_|_\n  .\'~~~~~~~\'.\n  | 21 !!!! |\n  | TIMUR   |\n  \'---------\'\n HAPPY BIRTHDAY!';
+  }
+  drawCake();
+  if(!reduce){setInterval(drawCake,180)}else{drawCake()}
   var res=document.getElementById('res'),msgs=[
     '✔ Deployed to production. Уровень счастья +100%',
     '✔ Build passed. 0 errors, 21 wishes',
@@ -136,6 +147,7 @@
   var k=0;
   document.getElementById('go').addEventListener('click',function(){
     res.textContent=msgs[k++%msgs.length];
+    lit=!lit;drawCake();
     if(!reduce){burst(160)}
   });
 })();
